@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Articles - Science Simplified</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.8;
+            color: #334155;
+            background: #f0f9ff;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #bae6fd;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.2s ease;
+            display: block;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        nav ul li a:hover {
+            color: #0ea5e9;
+            background: #f0f9ff;
+        }
+
+        nav ul li a.active {
+            color: #0ea5e9;
+            border-bottom: 2px solid #0ea5e9;
+            margin-bottom: -2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid #e0f2fe;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        .topic-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .article-link {
+            display: block;
+            background: #ffffff;
+            padding: 0;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #0f172a;
+            transition: all 0.2s ease;
+            border: 1px solid #e0f2fe;
+            overflow: hidden;
+        }
+
+        .article-link:hover {
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .link-content {
+            padding: 1.5rem;
+        }
+
+        .article-link strong {
+            font-size: 1.1rem;
+            color: #0f172a;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .admin-panel {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .admin-panel h2 {
+            color: #78350f;
+            margin-top: 0;
+        }
+
+        .admin-panel p {
+            color: #78350f;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 0.875rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e0f2fe;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .admin-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0ea5e9;
+            color: white;
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        footer {
+            background: #ffffff;
+            color: #64748b;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.95rem;
+            border-top: 2px solid #e0f2fe;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 2rem auto;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            nav ul li a {
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="stem-cells.html">Stem Cells</a></li>
+            <li><a href="articles.html" class="active">Latest Articles</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Latest Articles</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </div>
+
+        <div class="card">
+            <h2>Recent Publications</h2>
+            <div id="articles-list">
+                <a href="#" class="article-link" onclick="alert('Open full article'); return false;">
+                    <img src="https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=1200&h=180&fit=crop" alt="Article" class="topic-image">
+                    <div class="link-content">
+                        <strong>Lorem Ipsum Dolor Sit Amet Consectetur</strong>
+                        <div class="article-meta">Published: October 2025 | 8 min read</div>
+                    </div>
+                </a>
+                
+                <a href="#" class="article-link" onclick="alert('Open full article'); return false;">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=180&fit=crop" alt="Article" class="topic-image">
+                    <div class="link-content">
+                        <strong>Ut Enim Ad Minim Veniam Quis Nostrud</strong>
+                        <div class="article-meta">Published: September 2025 | 6 min read</div>
+                    </div>
+                </a>
+                
+                <a href="#" class="article-link" onclick="alert('Open full article'); return false;">
+                    <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?w=1200&h=180&fit=crop" alt="Article" class="topic-image">
+                    <div class="link-content">
+                        <strong>Duis Aute Irure Dolor Reprehenderit</strong>
+                        <div class="article-meta">Published: September 2025 | 7 min read</div>
+                    </div>
+                </a>
+                
+                <a href="#" class="article-link" onclick="alert('Open full article'); return false;">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9d42e1e4f121?w=1200&h=180&fit=crop" alt="Article" class="topic-image">
+                    <div class="link-content">
+                        <strong>Excepteur Sint Occaecat Cupidatat</strong>
+                        <div class="article-meta">Published: August 2025 | 5 min read</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="card admin-panel">
+            <h2>Add New Article</h2>
+            <p>Use this form to publish new articles to the website.</p>
+            <input type="text" id="article-title" class="admin-input" placeholder="Article Title">
+            <input type="text" id="article-date" class="admin-input" placeholder="Publication Date (e.g., October 2025)">
+            <input type="text" id="article-readtime" class="admin-input" placeholder="Reading Time (e.g., 5 min read)">
+            <input type="text" id="article-url" class="admin-input" placeholder="Article URL (optional)">
+            <input type="text" id="article-image" class="admin-input" placeholder="Image URL (optional)">
+            <button class="btn" onclick="addArticle()">Publish Article</button>
+        </div>
+    </div>
+
+    <footer>
+        
+    </footer>
+
+    <script>
+        function addArticle() {
+            const title = document.getElementById('article-title').value;
+            const date = document.getElementById('article-date').value;
+            const readtime = document.getElementById('article-readtime').value;
+            const url = document.getElementById('article-url').value;
+            const imageUrl = document.getElementById('article-image').value;
+
+            if (!title || !date || !readtime) {
+                alert('Please complete all required fields');
+                return;
+            }
+
+            const articlesList = document.getElementById('articles-list');
+            const newArticle = document.createElement('a');
+            newArticle.href = url || '#';
+            newArticle.className = 'article-link';
+            newArticle.onclick = function() {
+                if (!url) {
+                    alert('Open full article');
+                    return false;
+                }
+            };
+            
+            const defaultImage = 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&h=180&fit=crop';
+            
+            newArticle.innerHTML = `
+                <img src="${imageUrl || defaultImage}" alt="Article" class="topic-image">
+                <div class="link-content">
+                    <strong>${title}</strong>
+                    <div class="article-meta">Published: ${date} | ${readtime}</div>
+                </div>
+            `;
+            
+            articlesList.insertBefore(newArticle, articlesList.firstChild);
+            
+            document.getElementById('article-title').value = '';
+            document.getElementById('article-date').value = '';
+            document.getElementById('article-readtime').value = '';
+            document.getElementById('article-url').value = '';
+            document.getElementById('article-image').value = '';
+            
+            alert('Article published successfully');
+        }
+    </script>
+</body>
+</html>
